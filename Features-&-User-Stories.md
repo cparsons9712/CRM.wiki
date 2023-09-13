@@ -42,5 +42,19 @@
 
 
 # Messages [Phase 3]
+* Users who are not logged in can send a message to the freelancer
+* Users should not be able to send a logged message with an email address that exists in the database
+* Users that exist must be logged in to send a message
+* Messages should be linked to specific clients or tagged as a new client
+* Freelancers should be able to send messages to users
+* When reading messages a freelancer should be able to quickly and easily book appointments, create tasks, or email the client back
+* Freelancer should see messages from most recently sent to oldest
+* Freelancer should be able to tag the message as addressed to hide from the main view
+
 
 # Settings [Phase 3]
+* In the profile the user should be able to set certain preferences 
+* The user should be able to choose what theme they want their css set to
+* The user should be able to set a time frame for a task to increase the priority level if it has not been completed
+* The user should be able to set whether or not a priority level increases if the task is past due
+* The user should be able to set whether a priority increases up one level or skips to high if the task is past the due date
