@@ -1,1 +1,6 @@
 ![image](https://github.com/cparsons9712/CRM/assets/114779120/5a79a4aa-9a96-4d04-8dd5-7badf8219ba0)
+![image](https://github.com/cparsons9712/CRM/assets/114779120/aa5f3848-c6c5-48d6-84b5-db62f5a6d28b)
+![image](https://github.com/cparsons9712/CRM/assets/114779120/85220588-4eb2-4832-8f15-3b58af775169)
+![image](https://github.com/cparsons9712/CRM/assets/114779120/dae0fc73-a50c-4795-90c9-642fbaa46407)
+![image](https://github.com/cparsons9712/CRM/assets/114779120/b0a2584c-0a5d-4307-8792-62aabe4a0cb6)
+![image](https://github.com/cparsons9712/CRM/assets/114779120/0cabd5a6-5215-480c-99d3-8edd16544d90)
