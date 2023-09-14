@@ -175,7 +175,6 @@ user's information.
       "phoneNumber": "(706) 972-6754",
       "username": "JohnSmith",
       "password": "secret password"
-      " 
     }
     ```
 
@@ -194,7 +193,6 @@ user's information.
         "email": "john.smith@gmail.com",
         "phoneNumber": "(706) 972-6754",
         "username": "JohnSmith"
-        "aboutMe": ""
         "auth": 0
       }
    }
