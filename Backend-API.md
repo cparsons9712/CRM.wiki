@@ -340,7 +340,7 @@ Returns all task
                    "firstName": "Joe",
                    "lastName": "Schmo",
                    "email": "schmo@gmail.com",
-                   "phoneNumber": "7069991111
+                   "phoneNumber": "7069991111"
                  }
                 "priority": "High",
                 "completed": "False",
