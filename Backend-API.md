@@ -454,11 +454,11 @@ Successful Response
   ```
 validations
 * "description": "Description should be between 2 and 35 characters”
-* “client_id”: “Client ID is required”
-* “priority” : “Invalid ENUM entry- priority must be either High, Medium, or Low”
-* “due_date” : “Due date must be a valid date format YYYY-MM-DD”
-* “due_date”: “Due date cannot be a date that has past:” 
-* “completed”: “completed must be a boolean”
+* "client_id": “Client ID is required”
+* "priority" : “Invalid ENUM entry- priority must be either High, Medium, or Low”
+* "due_date" : “Due date must be a valid date format YYYY-MM-DD”
+* "due_date": “Due date cannot be a date that has past:” 
+* "completed": “completed must be a boolean”
 
 
 ### Delete a task
