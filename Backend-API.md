@@ -342,12 +342,12 @@ Returns all task
                    "email": "schmo@gmail.com",
                    "phoneNumber": "7069991111
                  }
-                "priority" : "High",
-                "completed": False,
-                "description" : "Be kind",
+                "priority": "High",
+                "completed": "False",
+                "description": "Be kind",
                 "due_date": "2023-11-19",
-                "created_at": "2023-11-19:
-                "completed_at: None
+                "created_at" : "2023-11-19":
+                "completed_at" : null
               }
              ]
             }
