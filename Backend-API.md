@@ -335,22 +335,22 @@ Returns all task
      ```json
         {
            "Task":  [
- 	  {
-                    “Client” :{
-                          “firstName” : “Joe”,
-                           “lastName”: “Schmo”,
-                           “email”: “schmo@gmail.com” ,
-                           “phoneNumber”:  “(706) 444-4444”
-	         }
-                    “priority” :  “High”,
-                    “completed”: False,
-	            “description” : “Do the form for the thing”,
-                    “due_date”: "2021-11-19",
-	            “created_at”: "2021-11-19",
-                    “completed_at”: “"2021-11-19"
-	  }
-	]
-         }
+ 	      {
+               "Client": {
+                   "firstName": "Joe",
+                   "lastName": "Schmo",
+                   "email": "schmo@gmail.com",
+                   "phoneNumber": "7069991111
+                 }
+                "priority" : "High",
+                "completed": False,
+                "description" : "Be kind",
+                "due_date": "2023-11-19",
+                "created_at": "2023-11-19:
+                "completed_at: None
+              }
+             ]
+            }
      ```
 ### Get Client Task
 Returns all task associated with a specific client
