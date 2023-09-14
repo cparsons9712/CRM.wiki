@@ -230,7 +230,6 @@ Returns all notes created for a specific client
                "createdAt": "2021-11-19 20:39:36",
                "updatedAt": "2021-11-19 20:39:36"
                 }
-             }
              ]
          }
      ```
