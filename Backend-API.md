@@ -44,7 +44,7 @@
 
     ```json
     {
-      "message": "Bad Request" or "Validation error"
+      "message": "Bad Request"
       "errors": {
         "credential": "Email or username is required",
         "password": "Password is required"
