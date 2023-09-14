@@ -445,9 +445,9 @@ Successful Response
      "id": 1
      "client_id": 3,
      "description": "Do the thing",
-     "priority": “High”,
+     "priority": "High",
      "due_date": "2021-11-19",
-     "completed": False,
+     "completed": "False",
      "created_at": "2021-11-19",
      "completed_at": null
   }
