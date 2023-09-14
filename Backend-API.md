@@ -427,12 +427,13 @@ Updates and returns an existing task.
 Body:
   ```json
   {
-    “client_id”: 3
-     "description": "Do the thing",
-     “priority” : “High”
-      “due_date” "2021-11-19"
-      “completed” False
+    "client_id": 3,
+    "description": "be dope",
+    "priority": "High",
+    "due_date": "2023-11-19",
+    "completed": "False"
   }
+
   ```
 Successful Response
 * Status Code: 201
@@ -442,12 +443,12 @@ Successful Response
   ```json
   {
      "id": 1
-     “client_id”: 3
+     “client_id”: 3,
      "description": "Do the thing",
-     “priority” : “High”
-     “due_date”: "2021-11-19"
-     “completed”: False
-     “created_at”: "2021-11-19"
+     “priority”: “High”,
+     “due_date”: "2021-11-19",
+     “completed”: False,
+     “created_at”: "2021-11-19",
      “completed_at”: null
   }
   ```
