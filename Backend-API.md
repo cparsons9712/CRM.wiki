@@ -363,18 +363,16 @@ Returns all task associated with a specific client
       * Content-Type: application/json
   * Body:
      ```json
-        {
-           "Task":  [
- 	     {
-                “priority” :  “High”,
-                “completed”: False,
-	        “description” : “Do the form for the thing”,
-                “due_date”: "2021-11-19",
-	        “created_at”: "2021-11-19",
-                “completed_at”: "2021-11-19"
-	  }
-	 ]
-        }
+      { "Task" : [
+          { "priority": "High",
+            "completed": "False",
+            "description": "Be Kind"
+            "due_date" : "2023-11-19"
+            "created_at": "2023-11-19"
+            "completed_at": null
+           } 
+         ]
+       }
      ```
 
 ### Create a new Task
