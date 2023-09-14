@@ -1,2 +1,1 @@
-# DB Schema
-![image](https://github.com/cparsons9712/CRM/assets/114779120/6a54d6c6-515e-43bb-8c39-4aa9dd99c2a2)
+![image](https://github.com/cparsons9712/CRM/assets/114779120/73eef05b-0c4b-43c0-8896-ef23c5b4ada6)
