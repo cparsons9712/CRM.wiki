@@ -385,10 +385,10 @@ Creates and returns a new task
 Body:
   ```json
   {
-    “client_id”: 3
-     "description": "Do the thing",
-     “priority” : “High”
-      “due_date” "2021-11-19"
+    "client_id": 3,
+    "description": "parkour",
+    "priority": "High",
+    "due_date": "2023-11-19"
   }
   ```
 Successful Response
@@ -398,14 +398,14 @@ Successful Response
 * Body:
   ```json
   {
-      "id": 1
-      “client_id”: 3
-      "description": "Do the thing",
-      “priority” : “High”
-      “due_date”: "2021-11-19"
-      “completed”: False
-      “created_at”: "2021-11-19"
-      “completed_at”: null
+    "id": 1,
+    "client_id": 3,
+    "description": "parkour",
+    "priority": "High",
+    "due_date": "2023-11-19",
+    "completed": "False",
+    "created_at": "2023-11-19",
+    "completed_at": null
   }
   ```
 validations
