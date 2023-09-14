@@ -342,15 +342,15 @@ Returns all task
                     “Client” :{
                           “firstName” : “Joe”,
                            “lastName”: “Schmo”,
-                            “email”: “schmo@gmail.com” ,
-                             “phoneNumber”:  “(706) 444-4444”
+                           “email”: “schmo@gmail.com” ,
+                           “phoneNumber”:  “(706) 444-4444”
 	         }
                     “priority” :  “High”,
-                     “completed”: False,
-	       “description” : “Do the form for the thing”,
-                      “due_date”: "2021-11-19",
-	        “created_at”: "2021-11-19",
-                       “completed_at”: “"2021-11-19"
+                    “completed”: False,
+	            “description” : “Do the form for the thing”,
+                    “due_date”: "2021-11-19",
+	            “created_at”: "2021-11-19",
+                    “completed_at”: “"2021-11-19"
 	  }
 	]
          }
@@ -368,16 +368,16 @@ Returns all task associated with a specific client
      ```json
         {
            "Task":  [
- 	  {
-                    “priority” :  “High”,
-                     “completed”: False,
-	       “description” : “Do the form for the thing”,
-                      “due_date”: "2021-11-19",
+ 	     {
+                “priority” :  “High”,
+                “completed”: False,
+	        “description” : “Do the form for the thing”,
+                “due_date”: "2021-11-19",
 	        “created_at”: "2021-11-19",
-                       “completed_at”: "2021-11-19"
+                “completed_at”: "2021-11-19"
 	  }
-	]
-         }
+	 ]
+        }
      ```
 
 ### Create a new Task
@@ -403,14 +403,14 @@ Successful Response
 * Body:
   ```json
   {
-     "id": 1
-     “client_id”: 3
-     "description": "Do the thing",
-     “priority” : “High”
+      "id": 1
+      “client_id”: 3
+      "description": "Do the thing",
+      “priority” : “High”
       “due_date”: "2021-11-19"
-       “completed”: False
-        “created_at”: "2021-11-19"
-        “completed_at”: null
+      “completed”: False
+      “created_at”: "2021-11-19"
+      “completed_at”: null
   }
   ```
 validations
