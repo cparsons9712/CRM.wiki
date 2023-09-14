@@ -443,13 +443,13 @@ Successful Response
   ```json
   {
      "id": 1
-     “client_id”: 3,
+     "client_id": 3,
      "description": "Do the thing",
-     “priority”: “High”,
-     “due_date”: "2021-11-19",
-     “completed”: False,
-     “created_at”: "2021-11-19",
-     “completed_at”: null
+     "priority": “High”,
+     "due_date": "2021-11-19",
+     "completed": False,
+     "created_at": "2021-11-19",
+     "completed_at": null
   }
   ```
 validations
