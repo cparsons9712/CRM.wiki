@@ -485,3 +485,199 @@ Deletes an existing task.
     }
     ```
 
+# Bookings
+
+### Get all Bookings
+Returns all scheduled appointments for signed in user
+
+* Request
+  * GET /bookings
+* Response 
+  * A user must be signed in
+  * Status Code: 200
+  * Headers:
+      * Content-Type: application/json
+  * Body:
+     ```json
+        {
+           "Bookings":  [
+ 	      {
+               "Client": {
+                   "firstName": "Joe",
+                   "lastName": "Schmo",
+                   "email": "schmo@gmail.com",
+                   "phoneNumber": "7069991111"
+                 }
+                "day": "2023-11-19",
+                "time": "12:30:00",
+                "notes": "Initial consult",
+                "location": "phone",
+                "created_at" : "2023-11-19"
+              }
+             ]
+            }
+     ```
+### Get Appointments by Client/ Freelancer
+Will return all bookings that a signed in user has with another specific user
+* User must be logged in
+* Request
+  * GET '/bookings/${user_id}'
+* Response 
+  * Status Code: 200
+  * Headers:
+      * Content-Type: application/json
+  * Body:
+     ```json
+      { "Bookings" : 
+        [
+          {     
+                "day": "2023-11-19",
+                "time": "12:30:00",
+                "notes": "Initial consult",
+                "location": "phone",
+                "created_at" : "2023-11-19"
+           } 
+         ]
+       }
+     ```
+
+### Create a new Appointment
+Creates and returns a new booking
+* Require Authentication: true
+* Request
+  * POST "/booking"
+  * Headers:
+	Content-Type: application/json
+Body:
+  ```json
+  {
+    "client_id": 3,
+    "day": "2023-11-15",
+    "time": "14:00:00",
+    "notes": "Handle taxes"
+    "location": "12 main street"
+  }
+  ```
+Successful Response
+* Status Code: 201
+* Headers:
+* Content-Type: application/json
+* Body:
+  ```json
+  {
+    "id": 1,
+    "client_id": 3,
+    "day": "2023-11-15",
+    "time": "14:00:00",
+    "notes": "Handle taxes"
+    "location": "12 main street"
+    "created_at": "2023-11-19",
+  }
+  ```
+validations
+ * "notes": "notes should be between 2 and 35 characters”
+* “client_id”: “Client ID is required”
+* “day” : “Day must be a valid date in the future”
+* “time” : “time must be a valid time”
+* “location”: “Location is required” 
+
+
+### Edit Appointment
+Updates and returns an existing booking.
+
+* Require Authentication: true
+* Request
+  * PUT “/booking/${id}”
+  * Headers:
+	Content-Type: application/json
+Body:
+  ```json
+  {
+    "day": "2023-11-15",
+    "time": "14:00:00",
+    "notes": "Handle taxes"
+    "location": "12 main street"
+  }
+
+  ```
+Successful Response
+* Status Code: 201
+* Headers:
+* Content-Type: application/json
+* Body:
+  ```json
+  {
+    "client_id": 3,
+    "day": "2023-11-15",
+    "time": "14:00:00",
+    "notes": "Handle taxes"
+    "location": "12 main street"
+    "created_at": "2021-11-19",
+  }
+  ```
+validations
+* "notes": "Notes should be between 2 and 35 characters”
+* "day" : "Day should be a valid date in the future"
+* "time" : “Time should be a valid time”
+* "location": “Location is required” 
+
+
+### Delete a task
+
+Deletes an existing task.
+
+* User must be logged in
+* Booking must belong to the current user
+
+* Request
+  * Method: DELETE
+  * URL: /booking/${id}
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+# Avaliability 
+
+### Edit Availability 
+A freelancer can change the hours that a client is able to book an appointment for them
+
+* Require Authentication: true
+* Request
+  * PUT “/availability/${id}”
+  * Headers:
+	Content-Type: application/json
+Body:
+  ```json
+  {
+    "startTime": "08:00:00",
+    "endTime": "16:00:00",
+  }
+
+  ```
+Successful Response
+* Status Code: 201
+* Headers:
+* Content-Type: application/json
+* Body:
+  ```json
+  {
+    "id" : 1
+    "user_id": 3,
+    "day": "Monday",
+    "startTime": "08:00:00",
+    "endTime": "16:00:00"
+  }
+  ```
+validations
+* "startTime": "startTime should be a valid time input”
+* "endTime" : "endTime should be a valid time input"
+
