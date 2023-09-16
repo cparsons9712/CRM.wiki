@@ -24,7 +24,7 @@
     }
     ```
 
-* Error Response: Invalid credentials
+### Invalid credentials
   * Status Code: 401
   * Headers:
     * Content-Type: application/json
@@ -36,7 +36,7 @@
     }
     ```
 
-* Body validation errors
+### Body validation errors
   * Status Code: 400
   * Headers:
     * Content-Type: application/json
@@ -52,7 +52,7 @@
     }
     ```
 
-* Resource not found
+### Resource not found
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
