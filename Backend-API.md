@@ -175,6 +175,7 @@ user's information.
       "phoneNumber": "(706) 972-6754",
       "username": "JohnSmith",
       "password": "secret password"
+      "auth": 0
     }
     ```
 
@@ -213,7 +214,7 @@ user's information.
 Returns all notes created for a specific client
 * Require Authentication: True
 * Request
-  * GET /notes/${id}
+  * GET /notes/${client_id}
 * Response 
   * Status Code: 200
   * Headers:
@@ -347,7 +348,6 @@ Returns all task
                 "description": "Be kind",
                 "due_date": "2023-11-19",
                 "created_at" : "2023-11-19":
-                "completed_at" : null
               }
              ]
             }
@@ -356,7 +356,7 @@ Returns all task
 Returns all task associated with a specific client
 * User must be logged in
 * Request
-  * GET ’ /task/${client_id}’
+  * GET  '/task/${client_id}'
 * Response 
   * Status Code: 200
   * Headers:
@@ -364,12 +364,12 @@ Returns all task associated with a specific client
   * Body:
      ```json
       { "Task" : [
-          { "priority": "High",
+          { 
+            "priority": "High",
             "completed": "False",
             "description": "Be Kind"
             "due_date" : "2023-11-19"
             "created_at": "2023-11-19"
-            "completed_at": null
            } 
          ]
        }
@@ -405,7 +405,6 @@ Successful Response
     "due_date": "2023-11-19",
     "completed": "False",
     "created_at": "2023-11-19",
-    "completed_at": null
   }
   ```
 validations
@@ -427,7 +426,6 @@ Updates and returns an existing task.
 Body:
   ```json
   {
-    "client_id": 3,
     "description": "be dope",
     "priority": "High",
     "due_date": "2023-11-19",
@@ -449,7 +447,6 @@ Successful Response
      "due_date": "2021-11-19",
      "completed": "False",
      "created_at": "2021-11-19",
-     "completed_at": null
   }
   ```
 validations
@@ -566,7 +563,11 @@ Successful Response
   ```json
   {
     "id": 1,
-    "client_id": 3,
+    "Client":{
+       "id": 3
+       "firstName": "Rebecca",
+       "lastName": "White"
+     },
     "day": "2023-11-15",
     "time": "14:00:00",
     "notes": "Handle taxes"
@@ -607,7 +608,12 @@ Successful Response
 * Body:
   ```json
   {
-    "client_id": 3,
+    "id": 6
+    "Client:{
+       "id": 3,
+       "firstName": "Rebecca",
+       "lastName": "Wilson"
+    },
     "day": "2023-11-15",
     "time": "14:00:00",
     "notes": "Handle taxes"
@@ -622,9 +628,9 @@ validations
 * "location": “Location is required” 
 
 
-### Delete a task
+### Delete an appointment
 
-Deletes an existing task.
+Deletes an existing booking.
 
 * User must be logged in
 * Booking must belong to the current user
@@ -681,3 +687,462 @@ validations
 * "startTime": "startTime should be a valid time input”
 * "endTime" : "endTime should be a valid time input"
 
+# Messages
+
+### Get all Messages
+Returns all messages a signed in user has sent or recieved
+
+* Request
+  * GET /messages
+* Response 
+  * A user must be signed in
+  * Status Code: 200
+  * Headers:
+      * Content-Type: application/json
+  * Body:
+     ```json
+        {
+           "Messages":  [
+ 	      {
+               "From": {
+                   "id": 2
+                   "firstName": "Joe",
+                   "lastName": "Schmo",
+                   "email": "schmo@gmail.com",
+                   "phoneNumber": "7069991111"
+                 },
+               "To": {
+                   "id": 2
+                   "firstName": "Joe",
+                   "lastName": "Schmo",
+                   "email": "schmo@gmail.com",
+                   "phoneNumber": "7069991111"
+                }
+                "message": "Hello, I hope you are well today!",
+                "addressed": False,
+                "created_at" : "2023-11-19 12:30:00"
+              }
+             ]
+            }
+     ```
+
+### Send a Message
+Creates and returns a new Message
+* Require Authentication: true
+* Request
+  * POST "/messages"
+  * Headers:
+	Content-Type: application/json
+Body:
+  ```json
+  {
+     "to_id":  2,
+     "message":  "Hello, I hope you are well",
+  }
+  ```
+Successful Response
+* Status Code: 201
+* Headers:
+* Content-Type: application/json
+* Body:
+  ```json
+ 	      {
+               "To": {
+                   "id": 2
+                   "firstName": "Joe",
+                   "lastName": "Schmo",
+                   "email": "schmo@gmail.com",
+                   "phoneNumber": "7069991111"
+                 }
+                "message": "Hello, I hope you are well today!",
+                "addressed": False,
+                "created_at" : "2023-11-19 12:30:00"
+              }
+  ```
+validations
+ * "notes": "notes should be between 2 and 35 characters”
+* “client_id”: “Client ID is required”
+* “day” : “Day must be a valid date in the future”
+* “time” : “time must be a valid time”
+* “location”: “Location is required” 
+
+### Edit Message
+Marks a message as addressed
+
+* Require Authentication: true
+* Request
+  * PUT “/messages/${id}”
+  * Headers:
+	Content-Type: application/json
+Body:
+  ```json
+  {
+    "addressed": True
+  }
+
+  ```
+Successful Response
+* Status Code: 201
+* Headers:
+* Content-Type: application/json
+* Body:
+  ```json
+ 	      {
+               "From": {
+                   "id": 2
+                   "firstName": "Joe",
+                   "lastName": "Schmo",
+                   "email": "schmo@gmail.com",
+                   "phoneNumber": "7069991111"
+                 },
+                "message": "Hello, I hope you are well today!",
+                "addressed": True,
+                "created_at" : "2023-11-19 12:30:00"
+              }
+  ```
+
+# Services
+
+### Get Services by Freelancer
+Will return all services a freelancer offers
+* Request
+  * GET '/services/${freelancer_id}'
+* Response 
+  * Status Code: 200
+  * Headers:
+      * Content-Type: application/json
+  * Body:
+     ```json
+      { "Services" : 
+        [
+          {     
+                "id": 1,
+                "name": "Pressure Washing",
+                "description": "I can pressure wash houses, sidewalks, windows, cars. Anything you need to be cleaned by high power water"
+           } 
+         ]
+       }
+     ```
+
+### Create a new Service
+Creates and returns a new booking
+* Require Authentication: true
+* Request
+  * POST "/services"
+  * Headers:
+	Content-Type: application/json
+Body:
+  ```json
+  {
+     "name": "Pressure Washing",
+     "description": "I can pressure wash houses, sidewalks, windows, cars. Anything you need to be cleaned by high power water"         
+  }
+  ```
+Successful Response
+* Status Code: 201
+* Headers:
+* Content-Type: application/json
+* Body:
+  ```json
+  {    
+    "id": 1,
+    "freelancer_id": 4,
+    "name": "Pressure Washing",
+    "description": "I can pressure wash houses, sidewalks, windows, cars. Anything you need to be cleaned by high power water"       
+  }
+  ```
+validations
+* “freelancer_id”: “User Must be a freelancer with an auth code of 1”
+* “name”: “Name must be a valid string with a length between 2 and 50 characters”
+* “description”: “Description can be no more than 250 characters”
+
+
+
+### Edit Service
+Updates and returns an existing booking.
+
+* Require Authentication: true
+* Request
+  * PUT “/service/${id}”
+  * Headers:
+	Content-Type: application/json
+Body:
+  ```json
+  {
+    "name": "Pressure washing",
+    "description": "I can pressure wash houses, sidewalks, windows. Anything that can handle high-power water. NO cars.",
+  }
+
+  ```
+Successful Response
+* Status Code: 201
+* Headers:
+* Content-Type: application/json
+* Body:
+  ```json
+  {
+    "id": 1
+    "freelancer-id": 4,
+    "name": "Pressure washing",
+    "description": "I can pressure wash houses, sidewalks, windows. Anything that can handle high-power water. NO cars."
+  }
+  ```
+validations
+* “name”: “Name must be a valid string with a length between 2 and 50 characters”
+* “description”: “Description can be no more than 250 characters”
+
+
+
+### Delete a Service
+
+Deletes an existing Service.
+
+* User must be logged in
+* Service must belong to the current user
+
+* Request
+  * Method: DELETE
+  * URL: /service/${id}
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+# Reviews
+### Get Reviews by Freelancer Id
+Will return all reviews left for a freelancer
+* Request
+  * GET '/reviews/${freelancer_id}'
+* Response 
+  * Status Code: 200
+  * Headers:
+      * Content-Type: application/json
+  * Body:
+     ```json
+      { "Reviews" : 
+        [
+          {     
+                "id": 1,
+                "Client": {
+                    "id": 2
+                    "firstName": "Rebecca",
+                    "lastName": "White",
+                 }
+                "stars": 5,
+                "text": "Did a fantastic job on my stuff",
+                "createdAt": "2023-10-13 10:35:00"
+           } 
+         ]
+       }
+     ```
+
+### Leave a Review
+Creates a new review for a freelancer
+* Require Authentication: true
+* Request
+  * POST "/review/new/${freelancer_id}"
+  * Headers:
+	Content-Type: application/json
+Body:
+  ```json
+  {
+     "stars": "5",
+     "text": "Did a fantastic job doing stuff for me."         
+  }
+  ```
+Successful Response
+* Status Code: 201
+* Headers:
+* Content-Type: application/json
+* Body:
+  ```json
+  {    
+    "id": 1,
+    "freelancer_id": 4,
+    "Client":{
+       "id" : 3
+       "firstName": "Rebecca"
+       "lastName": "White"
+     }
+    "stars": 5,
+    "text": "Did a fantastic job on my stuff"       
+  }
+  ```
+validations
+* There must be a valid client-freelancer relationship
+* User can only leave one review per freelancer
+* “stars”: “Stars must be an integer between 0 - 5”
+* “text”: “Text must be a string with a length between 2 and 255 characters”
+
+### Edit Review
+Updates and returns an existing review.
+
+* Require Authentication: true
+* Request
+  * PUT “/review/${id}”
+  * Headers:
+	Content-Type: application/json
+Body:
+  ```json
+  {
+    "stars": 5,
+    "text": "Did a fantastic job on my stuff.",
+  }
+
+  ```
+Successful Response
+* Status Code: 201
+* Headers:
+* Content-Type: application/json
+* Body:
+  ```json
+  {
+    "id": 1
+    "freelancer_id": 4,
+    "Client": {
+        "id": 2,
+        "firstName": "Rebecca",
+        "lastName": "White", 
+     }
+    "stars": 5,
+    "text": "Did a great job on my stuff"
+  }
+  ```
+validations
+* “stars”: “Stars must be an number between 0 and 5”
+* “text”: “Text must be between 2 and 250 characters”
+
+
+### Delete a Review
+
+Deletes an existing Review.
+
+* User must be logged in
+* Review must belong to the current user
+
+* Request
+  * Method: DELETE
+  * URL: '/review/${id}'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+# Relationships
+
+### Get Relationships
+Returns all users with whom the current user has a relationship with
+* Request
+  * GET '/relationships'
+* Response 
+  * Status Code: 200
+  * Headers:
+      * Content-Type: application/json
+  * Body:
+     ```json
+      { "Clients" : 
+        [
+          { 
+            "id": 2
+            "firstName": "Rebecca",
+            "lastName": "White",
+            "email": "RWhite@gmail.com"
+            "phoneNumber": "7065555555"
+           } 
+         ]
+         "Freelancers": 
+           [
+             { 
+             "id": 2
+             "firstName": "Rebecca",
+             "lastName": "White",
+             "email": "RWhite@gmail.com"
+             "phoneNumber": "7065555555"
+             "tile": "Web Developer"
+            } 
+          ]
+       }
+     ```
+### Get all Freelancers
+Returns all freelancers
+* Request
+  * GET '/relationships/all'
+* Response 
+  * Status Code: 200
+  * Headers:
+      * Content-Type: application/json
+  * Body:
+     ```json
+      { 
+         "Freelancers": 
+           [
+             { 
+             "id": 2
+             "firstName": "Rebecca",
+             "lastName": "White",
+             "email": "RWhite@gmail.com",
+             "phoneNumber": "7065555555",
+             "tile": "Web Developer",
+             "aboutMe": "Cool, calm and collected. Call me spiderman cus I am making webs"
+             "avgRating": 4.5
+            } 
+          ]
+       }
+     ```
+
+
+### Create new Relationship 
+Creates a relationship between a client and freelancer
+* Require Authentication: true
+* Request
+  * POST "/relationships"
+  * Headers:
+	Content-Type: application/json
+Body:
+  ```json
+  {
+     "client_id": 3,
+     "freelancer_id: 1        
+  }
+  ```
+Successful Response
+* Status Code: 201
+* Headers:
+* Content-Type: application/json
+* Body:
+  ```json
+  {    
+    Client: {
+      "id": 3,
+      "firstName": "Rebecca",
+      "lastName": "White",
+      "email": "rWhite@gmail.com",
+      "phoneNumber": "7065555555"
+    }   
+    Freelancer: {
+      "id": 3,
+      "firstName": "Rebecca",
+      "lastName": "White",
+      "email": "rWhite@gmail.com",
+      "phoneNumber": "7065555555"
+      "title": "Web Developer",
+      "aboutMe": "Calm, cool, collected"
+    }  
+  }
+  ```
