@@ -1082,7 +1082,7 @@ Returns all users with whom the current user has a relationship with
 ### Get all Freelancers
 Returns all freelancers
 * Request
-  * GET '/relationships/all'
+  * GET '/users/freelancers'
 * Response 
   * Status Code: 200
   * Headers:
@@ -1100,7 +1100,6 @@ Returns all freelancers
              "phoneNumber": "7065555555",
              "tile": "Web Developer",
              "aboutMe": "Cool, calm and collected. Call me spiderman cus I am making webs"
-             "avgRating": 4.5
             } 
           ]
        }
