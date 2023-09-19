@@ -1065,15 +1065,15 @@ Returns all users with whom the current user has a relationship with
             "email": "RWhite@gmail.com"
             "phoneNumber": "7065555555"
            } 
-         ]
+         ],
          "Freelancers": 
            [
              { 
-             "id": 2
+             "id": 2,
              "firstName": "Rebecca",
              "lastName": "White",
-             "email": "RWhite@gmail.com"
-             "phoneNumber": "7065555555"
+             "email": "RWhite@gmail.com",
+             "phoneNumber": "7065555555",
              "tile": "Web Developer"
             } 
           ]
@@ -1116,8 +1116,7 @@ Creates a relationship between a client and freelancer
 Body:
   ```json
   {
-     "client_id": 3,
-     "freelancer_id: 1        
+     "otherId": 3,      
   }
   ```
 Successful Response
@@ -1127,21 +1126,13 @@ Successful Response
 * Body:
   ```json
   {    
-    Client: {
       "id": 3,
       "firstName": "Rebecca",
       "lastName": "White",
       "email": "rWhite@gmail.com",
-      "phoneNumber": "7065555555"
-    }   
-    Freelancer: {
-      "id": 3,
-      "firstName": "Rebecca",
-      "lastName": "White",
-      "email": "rWhite@gmail.com",
-      "phoneNumber": "7065555555"
-      "title": "Web Developer",
-      "aboutMe": "Calm, cool, collected"
-    }  
+      "phoneNumber": "7065555555"  
   }
   ```
+Validations
+* 'otherId': 'A relationship between user and signed-in user already exists'
+* 'otherId': 'No user exists with that id'
