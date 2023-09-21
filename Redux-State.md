@@ -5,18 +5,29 @@
    },
 
   relationships: {
-     existing: {
+     Clients [or Freelancers]: {
        id: {}
      },
-     freelancers: {
+     allFreelancers: {
         id: {}
      }
   },
   notes: {
-    id: {}
+     byClient: {
+        clientId: [noteId, noteId]
+     }
+     all: {
+        noteId: {note}
+     }
+    
   },
   task: {
-    id: {}
+     byClient: {
+        clientId: [noteId, noteId]
+     }
+     all: {
+        noteId: {note}
+     }
   }
 }
 
